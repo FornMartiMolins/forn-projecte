@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forn Martí Molins | Panadería Artesanal & Tienda Online</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lora:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración de Fuentes y Colores */
+        :root {
+            --main-bg: #ffffff;
+            --accent: #8b5a2b;
+            --accent-hover: #6f4721;
+            --text-dark: #222222;
+            --text-muted: #666666;
+            --gray-light: #f4f4f4;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--main-bg);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Rígido y Limpio */
+        .main-header {
+            background: var(--main-bg);
+            border-bottom: 3px solid var(--accent);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Botón Carrito */
+        .cart-icon-btn {
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            position: relative;
+            padding: 5px 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .cart-icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            font-size: 0.75rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: #444 url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            text-align: center;
+            border: 1px solid var(--accent);
+            max-width: 600px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-box h1 {
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+        }
+
+        /* E-commerce Grid */
+        .section { 
+            padding: 80px 0; 
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 15px auto 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .product-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .product-img {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-text {
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-text h3 { 
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px; 
+        }
+
+        .product-text p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .price {
+            display: block;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        .add-to-cart-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 25px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Lateral del Carrito */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            z-index: 200;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gray-light);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-cart-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .cart-item-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-details p {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #cc0000;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .cart-footer {
+            border-top: 2px solid var(--gray-light);
+            padding-top: 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.4);
+            z-index: 150;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 300;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            display: none;
+            border: 1px solid var(--accent);
+        }
+
+        /* Contacto */
+        .contact-section {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .contact-wrapper {
+            display: flex; 
+            align-items: stretch;
+            border: 1px solid var(--border-color);
+            background: var(--gray-light);
+            overflow: hidden;
+        }
+
+        .contact-info {
+            flex: 1; 
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h2 {
+            font-family: 'Lora', serif;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .contact-map {
+            flex: 1; 
+            min-height: 350px;
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+            border-top: 2px solid var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .contact-wrapper { flex-direction: column; }
+            .contact-map { height: 300px; }
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav ul li { margin: 0 10px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                FORN <span>MARTÍ MOLINS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">INICIO</a></li>
+                    <li><a href="#productos">TIENDA ONLINE</a></li>
+                    <li><a href="#contacto">CONTACTO</a></li>
+                    <li>
+                        <button class="cart-icon-btn" id="openCartBtn">
+                            CARRITO (<span class="cart-count" id="cartCount">0</span>)
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-box">
+            <h1>MAESTROS PANADEROS DESDE 1945</h1>
+            <p>Calidad, tradición y masa madre en el corazón del barrio.</p>
+            <a href="#productos" class="cta-button">COMPRAR ONLINE</a>
+        </div>
+    </section>
+
+    <section id="productos" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Tienda Online</h2>
+            <p class="section-subtitle">Haz tu pedido online de forma rápida y segura.</p>
+            
+            <div class="product-grid">
+                
+                <div class="product-item">
+                    <span class="product-badge">Masa Madre</span>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=600');"></div>
+                    <div class="product-text">
+                        <h3>Pan de Pagès</h3>
+                        <p>Elaborado artesanalmente con harina de proximidad y 24 horas de fermentación lenta.</p>
+                        <span class="price">3.50 €</span>
+                        <button class="add-to-cart-btn" data-id="pan-pages" data-name="Pan de Pagès" data-price="3.50">Añadir al carrito</button>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <span class="product-badge">Recién Hecho</span>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600');"></div>
+                    <div class="product-text">
+                        <h3>Bollería Artesana</h3>
+                        <p>Croissants clásicos de pura mantequilla, laminados y horneados a mano cada mañana.</p>
+                        <span class="price">1.80 €</span>
+                        <button class="add-to-cart-btn" data-id="croissant" data-name="Bollería Artesana" data-price="1.80">Añadir al carrito</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button class="close-cart-btn" id="closeCartBtn">×</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <p style="text-align: center; color: #666; margin-top: 30px;">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalSum">0.00 €</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <h3 style="font-family: 'Lora', serif; margin-bottom: 15px;">¡Pedido Recibido!</h3>
+        <p style="margin-bottom: 20px; color: #666;">Muchas gracias por tu compra. Estamos preparando tu pedido.</p>
+        <button class="checkout-btn" id="closeModalBtn">Entendido</button>
+    </div>
+
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h2>Visítanos hoy</h2>
+                    <p><strong>Ubicación:</strong> Carrer de Martí Molins, 08027 Barcelona</p>
+                    <p><strong>Teléfono:</strong> 93 123 45 67</p>
+                    <p><strong>Horario:</strong> Lun-Sáb: 07:00h a 20:30h</p>
+                </div>
+                <div class="contact-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2992.327343202967!2d2.1882361!3d41.4212711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a3311bfb904d%3A0x6bba8fcd0e7efbf3!2sCarrer%20de%20Mart%C3%AD%20Molins%2C%2008027%20Barcelona!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 FORN MARTÍ MOLINS. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotalSum = document.getElementById('cartTotalSum');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const paymentModal = document.getElementById('paymentModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+        let cart = [];
+
+        function toggleCart() {
+            cartSidebar.classList.toggle('open');
+            cartOverlay.classList.toggle('open');
+        }
+
+        openCartBtn.addEventListener('click', toggleCart);
+        closeCartBtn.addEventListener('click', toggleCart);
+        cartOverlay.addEventListener('click', toggleCart);
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+
+                const existingItem = cart.find(item => item.id === id);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ id, name, price, quantity: 1 });
+                }
+
+                updateCartDOM();
+                cartSidebar.classList.add('open');
+                cartOverlay.classList.add('open');
+            });
+        });
+
+        window.removeCartItem = function(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDOM();
+        }
+
+        function updateCartDOM() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotalSum.textContent = `${totalPrice.toFixed(2)} €`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; color: #666; margin-top: 30px;">Tu carrito está vacío.</p>';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = '';
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.classList.add('cart-item');
+                itemEl.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>${item.price.toFixed(2)} €</p>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span class="cart-item-qty">x${item.quantity}</span>
+                        <button class="remove-item-btn" onclick="removeCartItem('${item.id}')">Eliminar</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemEl);
+            });
+        }
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío.');
+                return;
+            }
+            toggleCart();
+            paymentModal.style.display = 'block';
+            cartOverlay.classList.add('open');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            paymentModal.style.display = 'none';
+            cartOverlay.classList.remove('open');
+            cart = [];
+            updateCartDOM();
+        });
+    </script>
+
+</body>
+</html>
